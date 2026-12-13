@@ -26,7 +26,7 @@ novo site portal open mall/
 | Âncora         | Seção                                                            |
 |----------------|------------------------------------------------------------------|
 | `#inicio`      | Hero com o manifesto ("de posto a espaço de experiências") sobre foto do prédio, com o seletor "Open Mall \| Posto" no topo |
-| `#conceito`    | O que é o open mall + 3 pilares + faixa com 3 fotos do local hoje |
+| `#conceito`    | O que é o open mall + 3 pilares + carrossel "O Open Mall hoje" (fotos e destaques) |
 | `#historia`    | Fundadores + linha do tempo 1976 → memórias (álbum) → 2005 → 2009 → 2023 → 2025/26 |
 | `#marcas`      | Skyfit Academia, Natura, HP Portal Eletroposto, Swift, OMO Lavanderia, Brasileiríssimo Temperos + faixa "sua marca aqui" |
 | `#futuro`      | Projeção artística + vislumbre do futuro (entretenimento, gastronomia, 24h, serviços) |
@@ -43,7 +43,10 @@ história que está em `referencias/`.
 
 - Preloader com a assinatura da marca
 - Foto real do prédio no fundo do hero, em duotone vinho (cinza + transparência)
-- Fotos do local em faixa com rolagem lateral no celular
+- Carrossel "O Open Mall hoje": arrasta no dedo, setas e bolinhas, avança
+  sozinho a cada 6s e para quando a pessoa interage. Para acrescentar um slide,
+  copie um `<li class="slide">` no `index.html` (`slide--foto` para foto,
+  `slide--card` para destaque em texto); as bolinhas se ajustam sozinhas
 - Entrada do título do hero linha a linha (máscara + slide)
 - Reveal progressivo no scroll com atraso em cascata (`data-delay`)
 - Parallax no fundo do hero e glow flutuante

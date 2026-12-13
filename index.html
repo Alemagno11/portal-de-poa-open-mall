@@ -168,21 +168,52 @@
       </article>
     </div>
 
-    <div class="place">
-      <figure class="place__item reveal" data-delay="0">
-        <img src="assets/img/local/predio-estacionamento.jpg" width="960" height="1280" loading="lazy"
-             alt="O estacionamento em piso intertravado e os prédios brancos do complexo, com palmeira e postes">
-      </figure>
-      <figure class="place__item place__item--low reveal" data-delay="90">
-        <img src="assets/img/local/predio-ceu-azul.jpg" width="960" height="1280" loading="lazy"
-             alt="Os prédios do Open Mall, com faixas de vidro, sob céu azul">
-      </figure>
-      <figure class="place__item reveal" data-delay="180">
-        <img src="assets/img/local/predio-palmeiras.jpg" width="960" height="1280" loading="lazy"
-             alt="Palmeiras na frente do prédio do Open Mall, sob céu com nuvens">
-      </figure>
+    <!-- CARROSSEL "O Open Mall hoje": fotos e destaques. Para acrescentar, copie um
+         <li class="slide"> (foto: slide--foto; destaque em texto: slide--card).
+         As bolinhas são criadas sozinhas pelo JS. -->
+    <div class="carousel reveal" aria-roledescription="carrossel" aria-label="O Open Mall hoje">
+      <div class="carousel__bar">
+        <p class="carousel__title">O Portal de Poá Open Mall hoje, na Av. Fernando Rossi, 555.</p>
+        <div class="carousel__nav">
+          <button type="button" class="carousel__btn" data-dir="-1" aria-label="Anterior">←</button>
+          <button type="button" class="carousel__btn" data-dir="1" aria-label="Próximo">→</button>
+        </div>
+      </div>
+      <ul class="carousel__track" tabindex="0">
+        <li class="slide slide--foto">
+          <img src="assets/img/local/predio-estacionamento.jpg" width="960" height="1280" loading="lazy"
+               alt="O estacionamento em piso intertravado e os prédios brancos do complexo, com palmeira e postes">
+          <div class="slide__text"><span>O espaço</span><h3>Estacionamento na porta das lojas</h3></div>
+        </li>
+        <li class="slide slide--card">
+          <div class="slide__text">
+            <span>Marcas</span>
+            <h3>6 marcas já confirmadas</h3>
+            <p>Skyfit Academia, Natura, HP Portal Eletroposto, Swift, OMO Lavanderia e Brasileiríssimo Temperos.</p>
+            <a href="#marcas">Conheça as lojas →</a>
+          </div>
+        </li>
+        <li class="slide slide--foto slide--low">
+          <img src="assets/img/local/predio-ceu-azul.jpg" width="960" height="1280" loading="lazy"
+               alt="Os prédios do Open Mall, com faixas de vidro, sob céu azul">
+          <div class="slide__text"><span>O prédio</span><h3>Fachada na entrada de Poá</h3></div>
+        </li>
+        <li class="slide slide--card slide--gold">
+          <div class="slide__text">
+            <span>Posto Portal de Poá</span>
+            <h3>Avisos e promoções do posto</h3>
+            <p>O posto que começou tudo continua aqui, aberto 24 horas.</p>
+            <a href="#posto">Ver avisos →</a>
+          </div>
+        </li>
+        <li class="slide slide--foto">
+          <img src="assets/img/local/predio-palmeiras.jpg" width="960" height="1280" loading="lazy"
+               alt="Palmeiras na frente do prédio do Open Mall, sob céu com nuvens">
+          <div class="slide__text"><span>Obra</span><h3>Reta final: inauguração prevista para 2026</h3></div>
+        </li>
+      </ul>
+      <div class="carousel__dots" role="group" aria-label="Escolher slide"></div>
     </div>
-    <p class="place__caption reveal">O Portal de Poá Open Mall hoje, na Av. Fernando Rossi, 555.</p>
   </div>
 </section>
 

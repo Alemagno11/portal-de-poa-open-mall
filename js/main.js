@@ -302,6 +302,84 @@
   if (ano) ano.textContent = new Date().getFullYear();
 
   /* ---------------------------------------------------------------
+     12. Carrossel "O Open Mall hoje"
+         Rolagem nativa (scroll-snap). Setas e bolinhas movem um slide;
+         avança sozinho a cada 6s até a pessoa interagir, e nunca com
+         prefers-reduced-motion ou com a aba escondida.
+     --------------------------------------------------------------- */
+  $$('.carousel').forEach(function (car) {
+    var track  = $('.carousel__track', car);
+    var slides = $$('.slide', track);
+    var dotsEl = $('.carousel__dots', car);
+    if (!track || slides.length < 2) return;
+
+    // posições alcançáveis: com 2,6 slides na tela, os últimos não viram
+    // "primeiro"; a última parada é o fim da faixa. Uma bolinha por parada.
+    var paradas = [];
+    var dots = [];
+    var medir = function () {
+      var max = track.scrollWidth - track.clientWidth;
+      paradas = slides.map(function (s) { return s.offsetLeft - slides[0].offsetLeft; })
+        .filter(function (o) { return o < max - 4; });
+      paradas.push(max);
+      if (dotsEl) {
+        dotsEl.innerHTML = '';
+        dots = paradas.map(function (o, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', 'Posição ' + (i + 1) + ' de ' + paradas.length);
+          b.addEventListener('click', function () { parar(); ir(i); });
+          dotsEl.appendChild(b);
+          return b;
+        });
+      }
+    };
+    var atual = function () {
+      var x = track.scrollLeft, best = 0, d = Infinity;
+      paradas.forEach(function (o, i) { var dd = Math.abs(o - x); if (dd < d) { d = dd; best = i; } });
+      return best;
+    };
+    var fim = function () { return track.scrollLeft >= paradas[paradas.length - 1] - 4; };
+    var ir = function (i) {
+      i = Math.max(0, Math.min(paradas.length - 1, i));
+      track.scrollTo({ left: paradas[i], behavior: reduced ? 'auto' : 'smooth' });
+    };
+    medir();
+
+    var prev = $('[data-dir="-1"]', car), next = $('[data-dir="1"]', car);
+    var sync = function () {
+      var i = atual();
+      dots.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      if (prev) prev.disabled = track.scrollLeft < 4;
+      if (next) next.disabled = fim();
+    };
+    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { medir(); sync(); }, 150); });
+    var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(sync, 80); }, { passive: true });
+    $$('.carousel__btn', car).forEach(function (b) {
+      b.addEventListener('click', function () { parar(); ir(atual() + (+b.getAttribute('data-dir'))); });
+    });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); parar(); ir(atual() + (e.key === 'ArrowRight' ? 1 : -1)); }
+    });
+
+    var timer = null, pausado = false;
+    function parar() { clearInterval(timer); timer = null; }
+    ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { track.addEventListener(ev, parar, { passive: true }); });
+    car.addEventListener('mouseenter', function () { pausado = true; });
+    car.addEventListener('mouseleave', function () { pausado = false; });
+    car.addEventListener('focusin', function () { pausado = true; });
+    if (!reduced) {
+      timer = setInterval(function () {
+        if (pausado || document.hidden) return;
+        var r = car.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        if (fim()) ir(0); else ir(atual() + 1);
+      }, 6000);
+    }
+    sync();
+  });
+
+  /* ---------------------------------------------------------------
      11. Avisos do posto
          data-ate: o aviso some no dia seguinte e ganha o "Válido até".
          data-de: só aparece a partir desse dia. Datas em AAAA-MM-DD,
