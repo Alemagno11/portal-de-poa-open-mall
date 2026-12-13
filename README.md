@@ -114,21 +114,22 @@ Tudo respeita `prefers-reduced-motion` e o site continua legível com o JS desli
 5. **Contato** — faltam telefone, e-mail e links reais de Instagram/Facebook
    (os `href="#"` do rodapé).
 
-6. **Logos das marcas** — Natura e HP Portal Eletroposto já usam o logo
-   oficial (fundo branco removido, WebP transparente em `assets/img/marcas/`).
-   **Skyfit Academia, Swift, OMO Lavanderia e Brasileiríssimo Temperos**
-   aparecem com o nome em texto porque não havia logo deles no Drive. Quando
-   os arquivos chegarem (de preferência SVG ou PNG transparente), salve em
-   `assets/img/marcas/` e troque o bloco do card:
+6. **Logos das marcas** — as 6 lojas já usam o logo oficial (WebP com fundo
+   transparente em `assets/img/marcas/`). A Skyfit tem letra branca, então
+   o quadro dela usa o azul da marca (`.brand-card__logo--skyfit`). Os
+   arquivos de Brasileiríssimo (297px) e OMO (256px) vieram pequenos: seguram
+   bem no card, mas vale pedir a versão em SVG ou PNG grande.
+
+   Para uma loja nova sem logo, use o bloco de texto e troque depois:
 
    ```html
-   <!-- antes -->
+   <!-- sem logo ainda -->
    <div class="brand-card__logo brand-card__logo--text" aria-hidden="true">
-     <span>Swift</span>
+     <span>Nome</span><small>Segmento</small>
    </div>
-   <!-- depois -->
+   <!-- com logo -->
    <div class="brand-card__logo">
-     <img src="assets/img/marcas/swift.webp" alt="" width="400" height="200" loading="lazy">
+     <img src="assets/img/marcas/nome.webp" alt="" width="400" height="200" loading="lazy">
    </div>
    ```
 
