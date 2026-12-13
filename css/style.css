@@ -414,6 +414,46 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .hero .eyebrow{color:var(--gold)}
 
+/* Seletor "Open Mall | Posto": discreto, acima do título. Quem só rola segue
+   no Open Mall; o ponto dourado no "Posto" acende quando há aviso ativo. */
+.hero__switch{
+  display:inline-flex;gap:4px;
+  margin:0 0 clamp(24px,3vw,36px);
+  padding:4px;
+  border:1px solid rgba(247,244,241,.2);
+  border-radius:999px;
+  background:rgba(247,244,241,.06);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+.hero__switch a{
+  position:relative;
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:38px;
+  padding:0 16px;
+  border-radius:999px;
+  font-size:.84rem;
+  font-weight:400;
+  letter-spacing:.02em;
+  color:rgba(247,244,241,.78);
+  text-decoration:none;
+  transition:background .3s,color .3s;
+}
+.hero__switch a:hover{color:var(--cream);background:rgba(247,244,241,.1)}
+.hero__switch a[aria-current]{background:var(--gold);color:var(--wine-900);font-weight:500}
+.hero__switch svg{width:16px;height:16px;flex:none}
+.hero__switch-dot{
+  position:absolute;top:7px;right:8px;
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--gold);
+  animation:dot-pulse 2.4s ease-out infinite;
+}
+@keyframes dot-pulse{
+  0%{box-shadow:0 0 0 0 rgba(201,166,107,.6)}
+  70%,100%{box-shadow:0 0 0 8px rgba(201,166,107,0)}
+}
+
 .hero__title{
   margin:0 0 clamp(22px,3vw,34px);
   font-size:clamp(2.6rem,7.6vw,6rem);
@@ -1150,6 +1190,68 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .event__cta:hover{background:var(--gold);color:var(--wine-900)}
 
+/* ===================== POSTO ===================== */
+
+/* texto do posto à esquerda, quadro de avisos à direita */
+.posto{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:clamp(36px,6vw,88px);
+  align-items:start;
+}
+.posto__facts{
+  list-style:none;
+  display:flex;flex-wrap:wrap;gap:16px clamp(24px,4vw,44px);
+  margin:clamp(24px,3vw,34px) 0 clamp(28px,3.4vw,40px);
+  padding:0;
+}
+.posto__facts li{display:flex;flex-direction:column;gap:6px}
+.posto__facts strong{
+  font-size:clamp(1.5rem,2.6vw,2rem);
+  font-weight:200;
+  letter-spacing:-.02em;
+  line-height:1;
+  color:var(--wine-700);
+}
+.posto__facts span{font-size:.85rem;color:var(--muted)}
+
+.avisos{
+  padding:clamp(24px,3vw,36px);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  background:#fff;
+  box-shadow:0 30px 60px -45px rgba(46,8,16,.45);
+}
+.avisos__head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.avisos__head svg{width:26px;height:26px;flex:none;color:var(--wine-600)}
+.avisos__head h3{margin:0;font-size:1.25rem;font-weight:500}
+.avisos__list{list-style:none;margin:0;padding:0}
+/* divisória em cima de cada aviso: continua certa quando um aviso vence e some */
+.aviso{padding:20px 0 4px;border-top:1px solid var(--line)}
+.aviso + .aviso{margin-top:16px}
+.aviso__tag{
+  display:inline-block;
+  padding:4px 12px;
+  border:1px solid var(--wine-600);
+  border-radius:999px;
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--wine-600);
+}
+.aviso__tag--promo{background:var(--gold);border-color:var(--gold);color:var(--wine-900)}
+.aviso__title{margin:10px 0 4px;font-size:1.12rem;font-weight:500}
+.aviso p{margin:0;font-size:.96rem;color:var(--muted)}
+.aviso__validade{display:block;margin-top:8px;font-size:.8rem;font-weight:500;color:var(--wine-600)}
+.avisos__vazio{margin:16px 0 0;color:var(--muted)}
+.avisos__nota{
+  margin:16px 0 0;padding-top:14px;
+  border-top:1px dashed var(--line);
+  font-size:.8rem;
+  color:var(--muted);
+}
+
 /* ===================== LOJISTA ===================== */
 
 .lojista{
@@ -1325,6 +1427,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   .brands{grid-template-columns:repeat(2,minmax(0,1fr))}
   .future-grid{grid-template-columns:1fr}
   .future__visual{min-height:0;aspect-ratio:4/3}
+  .posto{grid-template-columns:1fr}
   .filters{justify-content:flex-start}
   .timeline{--tl-col:86px}
   .tl__year{font-size:1.4rem;text-align:left;padding-right:0;padding-left:0}
@@ -1332,7 +1435,9 @@ button,input,select,textarea{font:inherit;color:inherit}
   .event__cta{grid-column:2;justify-self:start}
 }
 
-@media (max-width:820px){
+/* menu em painel lateral: com 7 links + botão, a linha do topo deixa de caber
+   abaixo de ~860px, então o menu recolhe um pouco antes do resto do layout */
+@media (max-width:880px){
   html{scroll-padding-top:76px}
 
   .burger{display:flex}
@@ -1355,7 +1460,9 @@ button,input,select,textarea{font:inherit;color:inherit}
   .nav.is-open{transform:translateX(0)}
   .nav__link{font-size:1.3rem;font-weight:200;padding-block:12px;width:100%}
   .nav__cta{margin-top:22px}
+}
 
+@media (max-width:820px){
   .hero{min-height:auto;padding-block:132px 96px}
   .hero__stats{gap:26px}
   .hero__stats div{min-width:40%}

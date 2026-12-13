@@ -301,4 +301,49 @@
   var ano = $('#ano');
   if (ano) ano.textContent = new Date().getFullYear();
 
+  /* ---------------------------------------------------------------
+     11. Avisos do posto
+         data-ate: o aviso some no dia seguinte e ganha o "Válido até".
+         data-de: só aparece a partir desse dia. Datas em AAAA-MM-DD,
+         comparadas com a data local (não UTC). Sem aviso ativo, mostra
+         a mensagem de vazio; com aviso, acende o ponto do seletor.
+     --------------------------------------------------------------- */
+  var avisos = $$('.aviso');
+  if (avisos.length) {
+    var agora = new Date();
+    var dois  = function (n) { return (n < 10 ? '0' : '') + n; };
+    var hoje  = agora.getFullYear() + '-' + dois(agora.getMonth() + 1) + '-' + dois(agora.getDate());
+    var dataOk = function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d || ''); };
+    var ativos = 0;
+
+    avisos.forEach(function (li) {
+      var de  = li.getAttribute('data-de');
+      var ate = li.getAttribute('data-ate');
+      if ((de && !dataOk(de)) || (ate && !dataOk(ate))) {
+        console.warn('Aviso do posto com data fora do formato AAAA-MM-DD:', li);
+      }
+      var vivo = !(dataOk(de) && de > hoje) && !(dataOk(ate) && ate < hoje);
+      li.hidden = !vivo;
+      if (!vivo) return;
+      ativos++;
+      if (dataOk(ate) && !$('.aviso__validade', li)) {
+        var p = ate.split('-');
+        var val = document.createElement('span');
+        val.className = 'aviso__validade';
+        val.textContent = 'Válido até ' + p[2] + '/' + p[1] +
+          (+p[0] !== agora.getFullYear() ? '/' + p[0] : '');
+        li.appendChild(val);
+      }
+    });
+
+    var vazio = $('.avisos__vazio');
+    if (vazio) vazio.hidden = ativos > 0;
+
+    var ponto = $('.hero__switch-dot');
+    if (ponto && ativos) {
+      ponto.hidden = false;
+      ponto.parentNode.setAttribute('aria-label', 'Posto: há avisos e promoções');
+    }
+  }
+
 })();

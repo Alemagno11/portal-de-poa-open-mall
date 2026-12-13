@@ -45,6 +45,7 @@
       <a href="#marcas" class="nav__link">Marcas</a>
       <a href="#novidades" class="nav__link">Novidades</a>
       <a href="#eventos" class="nav__link">Eventos</a>
+      <a href="#posto" class="nav__link">Posto</a>
       <a href="#localizacao" class="nav__link">Onde estamos</a>
       <a href="#lojista" class="nav__cta btn btn--sm">Quero ser lojista</a>
     </nav>
@@ -66,6 +67,19 @@
   <div class="hero__glow"></div>
 
   <div class="hero__content">
+    <!-- Seletor discreto: quem só rola a página segue no Open Mall (o formato
+         principal); "Posto" leva direto para a seção #posto. -->
+    <nav class="hero__switch reveal" data-delay="120" aria-label="Open Mall ou Posto">
+      <a href="#conceito" aria-current="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 5 4h14l1.5 5.5"/><path d="M3.5 9.5a2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.8 0 2.8 2.8 0 0 0 5.6 0"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4.5h4V20"/></svg>
+        Open Mall
+      </a>
+      <a href="#posto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15"/><path d="M3.5 20h12"/><path d="M7.5 8.5h4"/><path d="M14 9.5h2a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 0 3 0V8.5L18.5 6"/></svg>
+        Posto<i class="hero__switch-dot" hidden></i>
+      </a>
+    </nav>
+
     <h1 class="hero__title">
       <span class="line"><span>O que antes era só</span></span>
       <span class="line"><span>um posto, agora é um</span></span>
@@ -590,6 +604,67 @@
   </div>
 </section>
 
+<!-- ============ POSTO ============ -->
+<!-- O posto segue no site por posicionamento e para avisos curtos. O seletor
+     "Open Mall | Posto" do topo traz direto para cá. Link para divulgar: #posto -->
+<section class="section section--light" id="posto">
+  <div class="wrap">
+    <div class="posto">
+      <div class="posto__intro">
+        <p class="eyebrow reveal">Posto Portal de Poá</p>
+        <h2 class="h2 reveal" data-delay="80">O posto que <em>começou tudo</em> continua aqui</h2>
+        <p class="lead reveal" data-delay="140">
+          Desde a primeira bomba, em 1976, a família abastece quem entra e sai de Poá.
+          O posto segue funcionando dentro do complexo: abasteça e aproveite para
+          resolver o resto no Open Mall.
+        </p>
+        <ul class="posto__facts reveal" data-delay="200">
+          <li><strong>24h</strong><span>posto aberto 24 horas</span></li>
+          <li><strong>1976</strong><span>a primeira bomba</span></li>
+          <li><strong>Rodoanel</strong><span>acesso pela nova alça</span></li>
+        </ul>
+        <a href="#localizacao" class="btn btn--sm reveal" data-delay="260">Como chegar</a>
+      </div>
+
+      <div class="avisos reveal" data-delay="120">
+        <div class="avisos__head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15"/><path d="M3.5 20h12"/><path d="M7.5 8.5h4"/><path d="M14 9.5h2a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 0 3 0V8.5L18.5 6"/></svg>
+          <h3>Avisos e promoções</h3>
+        </div>
+
+        <!-- AVISOS DO POSTO: um <li class="aviso"> por aviso, o mais importante primeiro.
+             data-ate="AAAA-MM-DD": último dia do aviso. No dia seguinte ele some sozinho
+             e o "Válido até" aparece automaticamente.
+             data-de="AAAA-MM-DD" (opcional): o aviso só aparece a partir desse dia,
+             para deixar a promoção da semana que vem agendada.
+             Etiqueta: aviso__tag--promo (dourada) para promoção; sem o --promo, aviso.
+             Sem nenhum aviso válido, aparece a mensagem de "nenhum aviso". -->
+        <ul class="avisos__list">
+          <li class="aviso" data-ate="2027-01-31">
+            <span class="aviso__tag aviso__tag--promo">Promoção</span>
+            <h4 class="aviso__title">Pix com desconto</h4>
+            <p>Pagando com Pix, o litro da gasolina comum sai mais barato. Confira o valor na bomba.</p>
+          </li>
+          <li class="aviso" data-ate="2027-01-31">
+            <span class="aviso__tag aviso__tag--promo">Posto + Open Mall</span>
+            <h4 class="aviso__title">Abasteceu, ganhou</h4>
+            <p>Abastecendo a partir de R$ 100, mostre o comprovante e ganhe um brinde nas lojas
+               participantes do Open Mall.</p>
+          </li>
+          <li class="aviso" data-ate="2027-01-31">
+            <span class="aviso__tag">Aviso</span>
+            <h4 class="aviso__title">Calibragem sem custo</h4>
+            <p>Calibre os pneus antes de pegar a estrada nas férias: é por nossa conta.</p>
+          </li>
+        </ul>
+        <p class="avisos__vazio" hidden>Nenhum aviso no momento. Passe na pista e confira as condições do dia.</p>
+        <!-- Apague esta linha quando os avisos forem reais -->
+        <p class="avisos__nota">Avisos de exemplo, para mostrar o formato.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ QUERO SER LOJISTA ============ -->
 <section class="section section--gradient" id="lojista">
   <div class="wrap">
@@ -716,6 +791,7 @@
       <nav class="footer__col" aria-label="Institucional">
         <h3>Institucional</h3>
         <a href="#conceito">O Open Mall</a>
+        <a href="#posto">O Posto</a>
         <a href="#historia">Nossa história</a>
         <a href="#futuro">Vislumbre do futuro</a>
         <a href="#localizacao">Onde estamos</a>

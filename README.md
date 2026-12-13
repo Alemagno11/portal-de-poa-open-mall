@@ -25,13 +25,14 @@ novo site portal open mall/
 
 | Âncora         | Seção                                                            |
 |----------------|------------------------------------------------------------------|
-| `#inicio`      | Hero com o manifesto ("de posto a espaço de experiências") sobre foto do prédio |
+| `#inicio`      | Hero com o manifesto ("de posto a espaço de experiências") sobre foto do prédio, com o seletor "Open Mall \| Posto" no topo |
 | `#conceito`    | O que é o open mall + 3 pilares + faixa com 3 fotos do local hoje |
 | `#historia`    | Fundadores + linha do tempo 1976 → memórias (álbum) → 2005 → 2009 → 2023 → 2025/26 |
 | `#marcas`      | Skyfit Academia, Natura, HP Portal Eletroposto, Swift, OMO Lavanderia, Brasileiríssimo Temperos + faixa "sua marca aqui" |
 | `#futuro`      | Projeção artística + vislumbre do futuro (entretenimento, gastronomia, 24h, serviços) |
 | `#novidades`   | Cards com filtro por categoria (obra / marcas / comunidade)      |
 | `#eventos`     | Agenda de eventos                                                |
+| `#posto`       | Posto Portal de Poá: posicionamento (desde 1976, 24h, Rodoanel) + quadro de avisos e promoções |
 | `#lojista`     | "Quero ser lojista": benefícios + formulário comercial           |
 | `#localizacao` | Endereço + mapa                                                  |
 
@@ -54,7 +55,10 @@ história que está em `referencias/`.
 - Tilt 3D nos cards e botões magnéticos (só em mouse, nunca no toque)
 - Filtro de novidades com re-animação dos cards
 - Labels flutuantes e máscara de telefone no formulário
-- Menu mobile em painel lateral
+- Menu mobile em painel lateral (abaixo de 880px)
+- Seletor "Open Mall | Posto" no topo: quem só rola segue no Open Mall; "Posto"
+  leva para `#posto`. Um ponto dourado acende no "Posto" quando há aviso ativo
+- Avisos do posto que somem sozinhos depois da validade
 
 Tudo respeita `prefers-reduced-motion` e o site continua legível com o JS desligado.
 
@@ -70,6 +74,35 @@ Tudo respeita `prefers-reduced-motion` e o site continua legível com o JS desli
   primeira dobra.
 - Logos dos lojistas em WebP com fundo transparente; a ilustração da fachada
   (seção de localização) é traço vinho, também sobre fundo transparente.
+
+## Avisos do posto: como atualizar
+
+O quadro "Avisos e promoções" fica na seção `#posto` do `index.html`. Para
+divulgar, use o link direto: `seusite.com.br/#posto`.
+
+1. Procure o comentário `AVISOS DO POSTO` no `index.html`.
+2. Cada aviso é um bloco `<li class="aviso">`. Copie um, troque o texto e
+   coloque o mais importante primeiro:
+
+   ```html
+   <li class="aviso" data-de="2027-03-01" data-ate="2027-03-07">
+     <span class="aviso__tag aviso__tag--promo">Promoção</span>
+     <h4 class="aviso__title">Título curto</h4>
+     <p>Uma ou duas frases: o quê, para quem e a condição.</p>
+   </li>
+   ```
+
+3. `data-ate` é o último dia do aviso, sempre no formato **AAAA-MM-DD**. No dia
+   seguinte o aviso some sozinho, e o "Válido até" aparece automaticamente.
+4. `data-de` é opcional: o aviso só aparece a partir desse dia. Serve para
+   deixar a promoção da semana que vem agendada.
+5. Etiqueta dourada: `aviso__tag aviso__tag--promo`. Etiqueta de contorno
+   (avisos gerais, como horário ou obra na pista): só `aviso__tag`.
+6. Se nenhum aviso estiver valendo, o quadro mostra "Nenhum aviso no momento"
+   e o ponto dourado do seletor apaga. Nada fica quebrado.
+
+Os 3 avisos atuais são **exemplos** e vencem em 31/01/2027. Quando entrarem os
+avisos reais, apague também a linha "Avisos de exemplo, para mostrar o formato".
 
 ## O que falta preencher (conteúdo real)
 
@@ -142,7 +175,13 @@ Tudo respeita `prefers-reduced-motion` e o site continua legível com o JS desli
    Se quiserem, falta só uma versão em SVG para ficar nítida em qualquer
    tamanho.
 
-8. **Mascotes** — ficaram fora do site por ora (decisão de deixar para 2027,
+8. **Posto** — a seção usa só o que já estava confirmado (desde 1976, aberto
+   24 horas, acesso pelo Rodoanel). Faltam: os serviços do posto (loja de
+   conveniência, lavagem, troca de óleo…), a bandeira, WhatsApp e Instagram do
+   posto, uma foto atual e os primeiros avisos reais (veja "Avisos do posto:
+   como atualizar").
+
+9. **Mascotes** — ficaram fora do site por ora (decisão de deixar para 2027,
    com a capivara). A arte já tratada (fundo recortado e logo da camiseta
    recolorido para o dourado) está no histórico do git, no commit `65d36a1`:
    `git show 65d36a1:assets/img/mascotes.webp > mascotes.webp`.
