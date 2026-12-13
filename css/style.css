@@ -1681,3 +1681,23 @@ button,input,select,textarea{font:inherit;color:inherit}
   .slide--capa p{display:none}
   .slide--capa .slide__text{padding-bottom:18px}
 }
+
+/* ============ BOTÃO FLUTUANTE DO WHATSAPP ============ */
+.whats{
+  position:fixed;right:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);z-index:90;
+  display:inline-flex;align-items:center;gap:10px;
+  height:58px;padding:0 14px;border-radius:99px;
+  background:#25D366;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;
+  box-shadow:0 14px 30px -12px rgba(0,0,0,.55);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s;
+}
+.whats:hover{background:#1EBE5A;transform:translateY(-3px);box-shadow:0 20px 36px -14px rgba(0,0,0,.6)}
+.whats:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.whats svg{flex:0 0 auto}
+.whats__txt{padding-right:4px}
+/* no celular, só o ícone (círculo), para não cobrir o conteúdo */
+@media (max-width:620px){
+  .whats{width:56px;height:56px;padding:0;justify-content:center}
+  .whats__txt{display:none}
+}
+@media (prefers-reduced-motion:reduce){.whats{transition:none}.whats:hover{transform:none}}
