@@ -371,10 +371,28 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .hero__bg{
   position:absolute;inset:-12% -5%;
+  will-change:transform;
+}
+/* Foto real do prédio em "duotone" vinho: cinza e bem transparente sobre o
+   degradê do hero. É uma foto de celular (960px), então fica de textura de
+   fundo — não dá para mostrar nítida em tela cheia. */
+.hero__photo{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:62% 70%;
+  filter:grayscale(1) contrast(1.1);
+  opacity:.26;
+}
+/* brilhos da marca + escurecimento à esquerda, onde fica o texto */
+.hero__bg::after{
+  content:"";
+  position:absolute;inset:0;
   background:
     radial-gradient(60% 50% at 75% 25%,rgba(195,42,66,.38),transparent 65%),
-    radial-gradient(45% 45% at 15% 85%,rgba(201,166,107,.22),transparent 70%);
-  will-change:transform;
+    radial-gradient(45% 45% at 15% 85%,rgba(201,166,107,.22),transparent 70%),
+    linear-gradient(to top,rgba(27,5,11,.8) 10%,transparent 46%),
+    linear-gradient(90deg,rgba(27,5,11,.7) 0%,rgba(27,5,11,.25) 60%,transparent 100%);
 }
 .hero__glow{
   position:absolute;
@@ -554,31 +572,71 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .pillar p{margin:0;color:var(--muted);font-size:.97rem}
 
+/* ===================== O ESPAÇO (fotos do local) ===================== */
+
+.place{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(12px,1.6vw,20px);
+  margin-top:clamp(40px,5vw,72px);
+}
+.place__item{
+  margin:0;
+  aspect-ratio:4/5;
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  background:var(--sand);
+  box-shadow:0 34px 60px -44px rgba(46,8,16,.6);
+}
+.place__item img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:50% 75%;
+  transition:transform 1.1s var(--ease);
+}
+.place__item--low img{object-position:50% 100%}
+.place__item:hover img{transform:scale(1.05)}
+.place__caption{
+  margin:16px 0 0;
+  font-size:.86rem;
+  color:var(--muted);
+}
+
+/* ilustração em traço da fachada (seção Onde estamos) */
+.place-sketch{
+  width:min(100%,430px);
+  height:auto;
+  margin-top:clamp(24px,3vw,40px);
+}
+
 /* ===================== TIMELINE ===================== */
 
 .founders{
-  display:flex;align-items:center;gap:clamp(18px,2.4vw,28px);
+  display:flex;align-items:center;gap:clamp(20px,3vw,36px);
   margin:0 0 clamp(40px,5vw,64px);
   padding:clamp(20px,2.4vw,28px);
-  max-width:620px;
+  max-width:780px;
   border:1px solid rgba(247,244,241,.14);
   border-radius:var(--r-lg);
   background:rgba(247,244,241,.035);
 }
+/* foto escaneada de impressão (600px): segura bem até ~300px na tela */
 .founders img{
-  width:clamp(84px,9vw,110px);
+  width:clamp(150px,19vw,230px);
   height:auto;
   aspect-ratio:1;
   object-fit:cover;
-  border-radius:50%;
+  object-position:50% 45%;
+  border-radius:16px;
   flex:none;
-  border:2px solid rgba(201,166,107,.5);
+  border:1px solid rgba(201,166,107,.45);
+  box-shadow:0 26px 50px -30px rgba(0,0,0,.9);
 }
-.founders figcaption{font-size:.95rem;color:rgba(247,244,241,.74)}
+.founders figcaption{font-size:1rem;color:rgba(247,244,241,.74)}
 .founders strong{
   display:block;
-  font-size:1.05rem;font-weight:500;color:var(--cream);
-  margin-bottom:5px;
+  font-size:clamp(1.15rem,1.8vw,1.35rem);font-weight:500;color:var(--cream);
+  margin-bottom:8px;
 }
 
 .timeline{
@@ -640,6 +698,14 @@ button,input,select,textarea{font:inherit;color:inherit}
   padding-right:28px;
 }
 .tl__year span{font-size:.55em;opacity:.6}
+/* linha sem ano (fotos de arquivo sem data confirmada) */
+.tl__year--note{
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(1.3rem,2.2vw,1.75rem);
+  letter-spacing:0;
+}
 
 .tl__card{
   display:grid;
@@ -666,7 +732,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tl__card p{margin:0;color:rgba(247,244,241,.76);font-size:1rem}
 .tl__card strong{font-weight:500;color:var(--cream)}
 
-/* As fotos históricas são pequenas (226–334px de largura). A coluna é limitada
+/* As fotos históricas da linha do tempo são pequenas (212–318px de largura), recortadas
+   dos slides do carrossel. A coluna é limitada
    a 300px para não ampliá-las além do que aguentam. */
 .tl__photo{
   margin:0;
@@ -680,6 +747,31 @@ button,input,select,textarea{font:inherit;color:inherit}
   transition:transform .8s var(--ease);
 }
 .tl__card:hover .tl__photo img{transform:scale(1.04)}
+
+/* foto atual do prédio (retrato 960×1280) recortada em 4:3 para a linha do tempo */
+.tl__photo--crop img{aspect-ratio:4/3;object-fit:cover;object-position:50% 74%}
+
+/* álbum da família: texto em cima, 3 fotos embaixo. Larguras .75/1.5/1.5 com
+   fotos 3:4 e 3:2 deixam as três com a mesma altura. */
+.tl__card--album{grid-template-columns:minmax(0,1fr)}
+.album{
+  display:grid;
+  grid-template-columns:.75fr 1.5fr 1.5fr;
+  gap:12px;
+}
+.album__item{
+  margin:0;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid rgba(247,244,241,.16);
+  background:rgba(23,16,19,.3);
+}
+.album__item img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .8s var(--ease);
+}
+.album__item:hover img{transform:scale(1.05)}
 
 .tl--highlight .tl__card{
   background:linear-gradient(150deg,rgba(201,166,107,.16),rgba(195,42,66,.1));
@@ -700,9 +792,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* ===================== MARCAS ===================== */
 
+/* 6 lojas: 3 colunas no desktop, 2 no tablet, 1 no celular — sempre fecha a
+   linha. O card "Sua marca aqui" ocupa a linha inteira no fim. */
 .brands{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:clamp(16px,2vw,24px);
 }
 .brand-card{
@@ -734,10 +828,61 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brand-card:hover p{color:var(--cream)}
 .brand-card:hover .brand-card__tag{color:var(--gold-soft);border-color:rgba(201,166,107,.4)}
 
+/* Quadro do logo: sempre branco, inclusive no hover vinho do card, para o logo
+   de cada marca aparecer com as cores originais. */
+/* flex (e não grid): com altura definida, o max-height:100% do logo funciona */
+.brand-card__logo{
+  display:flex;align-items:center;justify-content:center;
+  height:clamp(104px,10vw,128px);
+  margin-bottom:22px;
+  padding:14px 20px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#fff;
+  container-type:inline-size;
+  transition:border-color .4s,box-shadow .55s var(--ease);
+}
+.brand-card__logo img{
+  width:auto;height:auto;
+  max-width:100%;max-height:100%;
+  object-fit:contain;
+}
+.brand-card:hover .brand-card__logo{
+  border-color:transparent;
+  box-shadow:0 18px 40px -26px rgba(0,0,0,.7);
+}
+
+/* Marca ainda sem arquivo de logo: nome em texto, no lugar do logo */
+.brand-card__logo--text{
+  flex-direction:column;
+  gap:6px;
+  text-align:center;
+  color:var(--wine-700);
+}
+.brand-card__logo--text span{
+  font-size:1.9rem;
+  font-size:clamp(1.5rem,13cqi,2.2rem);
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  line-height:1;
+}
+.brand-card__logo--long span{
+  font-size:1rem;
+  font-size:clamp(.95rem,7.4cqi,1.45rem);
+}
+.brand-card__logo--text small{
+  font-size:.66rem;
+  font-weight:500;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
 .brand-card__top{
   display:flex;align-items:center;justify-content:space-between;
   flex-wrap:wrap;gap:10px;
-  margin-bottom:26px;
+  margin-bottom:18px;
 }
 .brand-card__tag{
   white-space:nowrap;
@@ -755,25 +900,36 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brand-card__status::before{
   content:"";width:7px;height:7px;border-radius:50%;background:currentColor;
 }
+/* nos cards de loja: categoria logo abaixo do logo, status no rodapé
+   (margin-top:auto alinha o rodapé de todos os cards da mesma linha) */
+.brand-card > .brand-card__tag{align-self:flex-start;margin-bottom:14px}
+.brand-card > .brand-card__status{margin-top:auto;padding-top:20px}
 .status--on{color:#2E8B57}
 .status--open{color:var(--gold)}
 .brand-card:hover .status--on{color:#7BD9A4}
 
 .brand-card__name{
-  margin:0 0 12px;
-  font-size:clamp(1.5rem,2.6vw,2rem);
-  font-weight:300;letter-spacing:-.025em;line-height:1.1;
+  margin:0 0 10px;
+  font-size:clamp(1.3rem,2.1vw,1.65rem);
+  font-weight:300;letter-spacing:-.02em;line-height:1.15;
 }
 .brand-card p{margin:0;font-size:.95rem;color:var(--muted);transition:color .4s}
 
+/* "Sua marca aqui": faixa de largura total no fim da grade */
 .brand-card--empty{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  column-gap:clamp(20px,4vw,56px);
   background:linear-gradient(165deg,var(--sand),#fff);
   border-style:dashed;
   border-color:var(--stone);
 }
+.brand-card--empty .brand-card__top{grid-column:1 / -1;justify-content:flex-start;gap:14px}
+.brand-card--empty .brand-card__name{margin:0;white-space:nowrap}
 .brand-card__arrow{
-  margin-top:auto;padding-top:22px;
-  font-size:1.3rem;color:var(--gold);
+  font-size:1.6rem;color:var(--gold);
   transform:translateX(0);
   transition:transform .5s var(--ease);
 }
@@ -781,9 +937,45 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* ===================== FUTURO ===================== */
 
+/* projeção à esquerda, os 4 cards em 2×2 à direita */
+.future-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+  gap:clamp(16px,2vw,24px);
+}
+.future__visual{
+  position:relative;
+  margin:0;
+  min-height:420px;
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  border:1px solid rgba(247,244,241,.16);
+  background:rgba(23,16,19,.3);
+}
+.future__visual img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:50% 80%;
+  transition:transform 1.2s var(--ease);
+}
+.future__visual:hover img{transform:scale(1.04)}
+.future__visual figcaption{
+  position:absolute;left:16px;bottom:16px;
+  padding:6px 14px;
+  border-radius:999px;
+  background:rgba(23,16,19,.62);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+  color:var(--cream);
+  font-size:.7rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
 .future{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:clamp(16px,2vw,24px);
 }
 .future__card{
@@ -1119,10 +1311,14 @@ button,input,select,textarea{font:inherit;color:inherit}
   .tl__card{grid-template-columns:1fr}
   .tl__photo{max-width:340px}
   .founders{flex-direction:column;align-items:flex-start;text-align:left}
+  .founders img{width:min(100%,300px)}
 
   .split,
   .section__head--row{grid-template-columns:1fr}
   .section__head--row{align-items:start}
+  .brands{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .future-grid{grid-template-columns:1fr}
+  .future__visual{min-height:0;aspect-ratio:4/3}
   .filters{justify-content:flex-start}
   .timeline{--tl-col:86px}
   .tl__year{font-size:1.4rem;text-align:left;padding-right:0;padding-left:0}
@@ -1166,7 +1362,35 @@ button,input,select,textarea{font:inherit;color:inherit}
   .tl__year{padding-left:0}
 }
 
+@media (max-width:620px){
+  /* a faixa "Sua marca aqui" volta a ser um card empilhado */
+  .brand-card--empty{display:flex;align-items:stretch}
+  .brand-card--empty .brand-card__name{white-space:normal;margin:0 0 10px}
+  .brand-card--empty .brand-card__arrow{margin-top:auto;padding-top:18px}
+
+  /* álbum em mosaico: retrato à esquerda ocupando 2 linhas, fotos do posto empilhadas */
+  .album{grid-template-columns:1fr 1fr}
+  .album__item--portrait{grid-row:span 2}
+
+  /* fotos do local viram uma faixa com rolagem lateral, de borda a borda */
+  .place{
+    grid-template-columns:none;
+    grid-auto-flow:column;
+    grid-auto-columns:78%;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    margin-inline:calc(var(--gut) * -1);
+    padding-inline:var(--gut);
+    scroll-padding-inline:var(--gut);
+    scrollbar-width:none;
+  }
+  .place::-webkit-scrollbar{display:none}
+  .place__item{scroll-snap-align:start}
+}
+
 @media (max-width:560px){
+  .brands{grid-template-columns:1fr}
+  .future{grid-template-columns:1fr}
   .field-row{grid-template-columns:1fr}
   .footer__top{grid-template-columns:1fr}
   .hero__actions .btn{width:100%}

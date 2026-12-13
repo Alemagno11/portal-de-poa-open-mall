@@ -11,11 +11,12 @@ novo site portal open mall/
 ├── index.html              página única com todas as seções
 ├── css/style.css           design system + componentes + responsivo
 ├── js/main.js              efeitos e interações (zero libs)
-├── assets/img/             logos, fotos das novidades
+├── assets/img/             logos e fotos
 │   ├── logo-portal-branco.png
 │   ├── logo-portal.png
-│   ├── historia/           ← coloque aqui as fotos da linha do tempo
-│   ├── marcas/             ← coloque aqui os logos dos lojistas
+│   ├── historia/           fundadores, álbum da família e fotos da linha do tempo
+│   ├── local/              fotos do prédio, projeção artística e ilustração da fachada
+│   ├── marcas/             logos dos lojistas (WebP com fundo transparente)
 │   └── novidades/          ← coloque aqui as fotos dos cards de novidades
 └── referencias/            os 4 slides do carrossel que originaram o texto
 ```
@@ -24,11 +25,11 @@ novo site portal open mall/
 
 | Âncora         | Seção                                                            |
 |----------------|------------------------------------------------------------------|
-| `#inicio`      | Hero com o manifesto ("de posto a espaço de experiências")       |
-| `#conceito`    | O que é o open mall + 3 pilares (estrutura, localização, experiência) |
-| `#historia`    | Linha do tempo 1976 → 2005 → 2009 → 2023 → 2025/26               |
-| `#marcas`      | Sky Fit, Natura, HP Portal + card "sua marca aqui"               |
-| `#futuro`      | Vislumbre do futuro (entretenimento, gastronomia, 24h, serviços) |
+| `#inicio`      | Hero com o manifesto ("de posto a espaço de experiências") sobre foto do prédio |
+| `#conceito`    | O que é o open mall + 3 pilares + faixa com 3 fotos do local hoje |
+| `#historia`    | Fundadores + linha do tempo 1976 → memórias (álbum) → 2005 → 2009 → 2023 → 2025/26 |
+| `#marcas`      | Skyfit Academia, Natura, HP Portal Eletroposto, Swift, OMO Lavanderia, Brasileiríssimo Temperos + faixa "sua marca aqui" |
+| `#futuro`      | Projeção artística + vislumbre do futuro (entretenimento, gastronomia, 24h, serviços) |
 | `#novidades`   | Cards com filtro por categoria (obra / marcas / comunidade)      |
 | `#eventos`     | Agenda de eventos                                                |
 | `#lojista`     | "Quero ser lojista": benefícios + formulário comercial           |
@@ -40,6 +41,8 @@ história que está em `referencias/`.
 ## Efeitos implementados
 
 - Preloader com a assinatura da marca
+- Foto real do prédio no fundo do hero, em duotone vinho (cinza + transparência)
+- Fotos do local em faixa com rolagem lateral no celular
 - Entrada do título do hero linha a linha (máscara + slide)
 - Reveal progressivo no scroll com atraso em cascata (`data-delay`)
 - Parallax no fundo do hero e glow flutuante
@@ -55,21 +58,38 @@ história que está em `referencias/`.
 
 Tudo respeita `prefers-reduced-motion` e o site continua legível com o JS desligado.
 
+## Imagens: regras adotadas
+
+- **Placas de carro** ficam borradas nas fotos do prédio (LGPD). Ao trocar
+  uma foto do local, confira se alguma placa ficou legível.
+- **A projeção do entardecer** (`local/projecao-entardecer.jpg`) é uma imagem
+  gerada a partir do prédio real: aparece sempre com o selo "Projeção
+  artística", para ninguém confundir com foto.
+- Fotos e logos de lojistas levam `width`/`height` reais no `<img>` (evita que
+  o layout "pule" ao carregar) e `loading="lazy"` quando estão abaixo da
+  primeira dobra.
+- Logos dos lojistas em WebP com fundo transparente; a ilustração da fachada
+  (seção de localização) é traço vinho, também sobre fundo transparente.
+
 ## O que falta preencher (conteúdo real)
 
-1. **Fotos da história em alta resolução** — as 6 fotos em
-   `assets/img/historia/` foram **recortadas de dentro dos slides do
-   carrossel**, então são pequenas (212 a 334px de largura) e já tinham
-   passado por compressão de rede. Na tela elas aparecem com 298px, então
-   seguram bem, mas não dá para ampliar mais nem usar em tela cheia. Vale
-   pedir os originais para a família.
+1. **Fotos da história** — o que veio do Drive (pasta `Historia/`) já está em
+   boa resolução: a foto dos fundadores (600px) e o álbum "Memórias", com 3
+   fotos de até 720px. As 4 fotos dos marcos 1976, 2005, 2009 e 2023 ainda são
+   **recortes dos slides do carrossel** (212 a 318px de largura, já
+   comprimidas): seguram bem no tamanho atual, mas vale pedir os originais
+   para a família. Também falta confirmar:
+   - quem é a mulher da foto de blusa amarela (por isso a legenda não dá nome);
+   - o ano das duas fotos do posto no álbum. Com a data, elas podem virar
+     marcos próprios na linha do tempo.
 
    Para trocar, basta substituir o arquivo pelo de mesmo nome e atualizar
    `width`/`height` no `index.html`.
 
-2. **Fotos das novidades** — os cards ainda usam placeholders da marca (fundo
-   vinho com legenda). Para usar foto real, acrescente a classe `has-img` e o
-   `background-image` **no próprio HTML**:
+2. **Fotos das novidades** — o card da obra já usa foto real do prédio
+   (`assets/img/local/predio-ceu-azul.jpg`); os outros 3 ainda usam
+   placeholders da marca (fundo vinho com legenda). Para usar foto real,
+   acrescente a classe `has-img` e o `background-image` **no próprio HTML**:
 
    ```html
    <!-- antes -->
@@ -81,6 +101,9 @@ Tudo respeita `prefers-reduced-motion` e o site continua legível com o JS desli
    > A URL precisa ficar no HTML, não no CSS: dentro do `style.css` ela seria
    > resolvida a partir da pasta `css/` e quebraria.
 
+   Para ajustar o enquadramento, acrescente `background-position` no mesmo
+   `style` (o card da obra usa `50% 88%` para mostrar a fachada).
+
 3. **Novidades e eventos** — as 4 novidades e os 4 eventos são exemplos com a
    estrutura final. Textos, datas e imagens precisam ser confirmados.
 
@@ -91,12 +114,32 @@ Tudo respeita `prefers-reduced-motion` e o site continua legível com o JS desli
 5. **Contato** — faltam telefone, e-mail e links reais de Instagram/Facebook
    (os `href="#"` do rodapé).
 
-6. **Logos das marcas** — Sky Fit, Natura e HP Portal estão como texto. Com os
-   logos em PNG/SVG em `assets/img/marcas/`, dá para trocar.
+6. **Logos das marcas** — Natura e HP Portal Eletroposto já usam o logo
+   oficial (fundo branco removido, WebP transparente em `assets/img/marcas/`).
+   **Skyfit Academia, Swift, OMO Lavanderia e Brasileiríssimo Temperos**
+   aparecem com o nome em texto porque não havia logo deles no Drive. Quando
+   os arquivos chegarem (de preferência SVG ou PNG transparente), salve em
+   `assets/img/marcas/` e troque o bloco do card:
 
-7. **Logo do Portal** — o `logo-portal-branco.png` veio do projeto antigo e tem
-   um fundo circular escuro embutido. Vale substituir por um SVG com fundo
-   transparente.
+   ```html
+   <!-- antes -->
+   <div class="brand-card__logo brand-card__logo--text" aria-hidden="true">
+     <span>Swift</span>
+   </div>
+   <!-- depois -->
+   <div class="brand-card__logo">
+     <img src="assets/img/marcas/swift.webp" alt="" width="400" height="200" loading="lazy">
+   </div>
+   ```
+
+   O `alt` fica vazio porque o nome da loja já está no título do card, logo
+   abaixo. `width`/`height` devem ser os do arquivo.
+
+7. **Logo do Portal** — `logo-portal-branco.png` já é a marca oficial (a mesma
+   do arquivo `LOGO OFICIAL PORTAL OPEN MALL.png` do Drive), em branco com
+   fundo transparente; `logo-portal.png` é a versão escura usada no favicon.
+   Se quiserem, falta só uma versão em SVG para ficar nítida em qualquer
+   tamanho.
 
 8. **Mascotes** — ficaram fora do site por ora (decisão de deixar para 2027,
    com a capivara). A arte já tratada (fundo recortado e logo da camiseta

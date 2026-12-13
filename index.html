@@ -59,7 +59,10 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="inicio">
-  <div class="hero__bg" data-parallax="0.25"></div>
+  <div class="hero__bg" data-parallax="0.25">
+    <img class="hero__photo" src="assets/img/local/predio-estacionamento.jpg" alt=""
+         width="960" height="1280" decoding="async" fetchpriority="high">
+  </div>
   <div class="hero__glow"></div>
 
   <div class="hero__content">
@@ -102,10 +105,10 @@
 <!-- ============ TICKER ============ -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker__track">
-    <span>Sky Fit</span><i>✦</i><span>Natura</span><i>✦</i><span>Carregador elétrico HP Portal</span><i>✦</i>
-    <span>Gastronomia</span><i>✦</i><span>Conveniência 24h</span><i>✦</i><span>Eventos</span><i>✦</i>
-    <span>Sky Fit</span><i>✦</i><span>Natura</span><i>✦</i><span>Carregador elétrico HP Portal</span><i>✦</i>
-    <span>Gastronomia</span><i>✦</i><span>Conveniência 24h</span><i>✦</i><span>Eventos</span><i>✦</i>
+    <span>Skyfit Academia</span><i>✦</i><span>Natura</span><i>✦</i><span>HP Portal Eletroposto</span><i>✦</i>
+    <span>Swift</span><i>✦</i><span>OMO Lavanderia</span><i>✦</i><span>Brasileiríssimo Temperos</span><i>✦</i>
+    <span>Skyfit Academia</span><i>✦</i><span>Natura</span><i>✦</i><span>HP Portal Eletroposto</span><i>✦</i>
+    <span>Swift</span><i>✦</i><span>OMO Lavanderia</span><i>✦</i><span>Brasileiríssimo Temperos</span><i>✦</i>
   </div>
 </div>
 
@@ -149,6 +152,22 @@
            junto com as marcas que fazem parte do mall.</p>
       </article>
     </div>
+
+    <div class="place">
+      <figure class="place__item reveal" data-delay="0">
+        <img src="assets/img/local/predio-estacionamento.jpg" width="960" height="1280" loading="lazy"
+             alt="O estacionamento em piso intertravado e os prédios brancos do complexo, com palmeira e postes">
+      </figure>
+      <figure class="place__item place__item--low reveal" data-delay="90">
+        <img src="assets/img/local/predio-ceu-azul.jpg" width="960" height="1280" loading="lazy"
+             alt="Os prédios do Open Mall, com faixas de vidro, sob céu azul">
+      </figure>
+      <figure class="place__item reveal" data-delay="180">
+        <img src="assets/img/local/predio-palmeiras.jpg" width="960" height="1280" loading="lazy"
+             alt="Palmeiras na frente do prédio do Open Mall, sob céu com nuvens">
+      </figure>
+    </div>
+    <p class="place__caption reveal">O Portal de Poá Open Mall hoje, na Av. Fernando Rossi, 555.</p>
   </div>
 </section>
 
@@ -165,8 +184,8 @@
 
     <figure class="founders reveal" data-delay="80">
       <img src="assets/img/historia/fundadores-renato-maria-aparecida.jpg"
-           alt="Renato e Maria Aparecida Reis, fundadores do Posto Renato"
-           width="156" height="156" loading="lazy">
+           alt="Renato e Maria Aparecida Reis abraçados no posto, diante da placa de lavagem e lubrificação"
+           width="600" height="596" loading="lazy">
       <figcaption>
         <strong>Renato e Maria Aparecida Reis</strong>
         Começaram em 1976 com uma bomba de combustível e três filhos pequenos:
@@ -191,6 +210,32 @@
             <img src="assets/img/historia/1976-posto-renato.jpg" width="212" height="216" loading="lazy"
                  alt="O Posto Renato em 1976: bandeirinhas de festa, uma Kombi parada e as bombas de combustível">
           </figure>
+        </div>
+      </li>
+
+      <!-- Fotos de arquivo sem data confirmada: ficam entre 1976 e 2005, sem ano. -->
+      <li class="tl tl--album reveal">
+        <div class="tl__dot" aria-hidden="true"></div>
+        <div class="tl__year tl__year--note">Memórias</div>
+        <div class="tl__card tl__card--album tilt">
+          <div class="tl__body">
+            <h3>Do álbum da família</h3>
+            <p>Retratos e registros guardados pela família ao longo dos anos de posto.</p>
+          </div>
+          <div class="album">
+            <figure class="album__item album__item--portrait">
+              <img src="assets/img/historia/album-retrato-familia.jpg" width="480" height="640" loading="lazy"
+                   alt="Retrato de família: mulher sorridente de blusa amarela e gola vermelha">
+            </figure>
+            <figure class="album__item">
+              <img src="assets/img/historia/album-posto-loja.jpg" width="720" height="480" loading="lazy"
+                   alt="O posto da família com a loja de conveniência, ciclistas e um carro de capô aberto">
+            </figure>
+            <figure class="album__item">
+              <img src="assets/img/historia/album-posto-cobertura.jpg" width="720" height="480" loading="lazy"
+                   alt="A cobertura do posto, com faixas vermelha e amarela, e um sedã passando pela avenida">
+            </figure>
+          </div>
         </div>
       </li>
 
@@ -262,9 +307,9 @@
               a vida dos cidadãos da região e de quem estiver passando por aqui.
             </p>
           </div>
-          <figure class="tl__photo">
-            <img src="assets/img/historia/2026-open-mall-obras.jpg" width="334" height="200" loading="lazy"
-                 alt="Obras do Open Mall, com a estrutura da fachada já erguida">
+          <figure class="tl__photo tl__photo--crop">
+            <img src="assets/img/local/predio-palmeiras.jpg" width="960" height="1280" loading="lazy"
+                 alt="O prédio do Open Mall entre palmeiras, com material de obra no estacionamento">
           </figure>
         </div>
       </li>
@@ -286,38 +331,77 @@
       </p>
     </header>
 
+    <!-- Logo: <img> dentro de .brand-card__logo (alt vazio, o nome já está no h3).
+         Sem arquivo de logo ainda: .brand-card__logo--text com o nome em texto.
+         Quando o logo chegar, salve em assets/img/marcas/ e troque o bloco. -->
     <div class="brands">
       <article class="brand-card reveal tilt" data-delay="0">
-        <div class="brand-card__top">
-          <span class="brand-card__tag">Saúde &amp; bem-estar</span>
-          <span class="brand-card__status status--on">Confirmada</span>
+        <div class="brand-card__logo brand-card__logo--text" aria-hidden="true">
+          <span>Skyfit</span><small>Academia</small>
         </div>
-        <h3 class="brand-card__name">Sky Fit</h3>
+        <span class="brand-card__tag">Saúde &amp; bem-estar</span>
+        <h3 class="brand-card__name">Skyfit Academia</h3>
         <p>Academia completa para treinar perto de casa, com horário estendido e
            estrutura nova em folha dentro do mall.</p>
+        <span class="brand-card__status status--on">Confirmada</span>
       </article>
 
       <article class="brand-card reveal tilt" data-delay="90">
-        <div class="brand-card__top">
-          <span class="brand-card__tag">Beleza &amp; cosméticos</span>
-          <span class="brand-card__status status--on">Confirmada</span>
+        <div class="brand-card__logo">
+          <img src="assets/img/marcas/natura.webp" alt="" width="357" height="276" loading="lazy">
         </div>
+        <span class="brand-card__tag">Beleza &amp; cosméticos</span>
         <h3 class="brand-card__name">Natura</h3>
         <p>A maior marca de beleza do Brasil, com atendimento consultivo e a linha
            completa a poucos passos do estacionamento.</p>
+        <span class="brand-card__status status--on">Confirmada</span>
       </article>
 
       <article class="brand-card reveal tilt" data-delay="180">
-        <div class="brand-card__top">
-          <span class="brand-card__tag">Mobilidade elétrica</span>
-          <span class="brand-card__status status--on">Confirmada</span>
+        <div class="brand-card__logo">
+          <img src="assets/img/marcas/hp-portal-eletroposto.webp" alt="" width="520" height="465" loading="lazy">
         </div>
-        <h3 class="brand-card__name">HP Portal</h3>
-        <p>Carregador para veículos elétricos instalado no complexo: recarregue o carro
+        <span class="brand-card__tag">Mobilidade elétrica</span>
+        <h3 class="brand-card__name">HP Portal Eletroposto</h3>
+        <p>Eletroposto para veículos elétricos dentro do complexo: recarregue o carro
            enquanto faz compras, treina ou toma um café.</p>
+        <span class="brand-card__status status--on">Confirmada</span>
       </article>
 
-      <a href="#lojista" class="brand-card brand-card--empty reveal tilt magnetic" data-delay="270">
+      <article class="brand-card reveal tilt" data-delay="0">
+        <div class="brand-card__logo brand-card__logo--text" aria-hidden="true">
+          <span>Swift</span>
+        </div>
+        <span class="brand-card__tag">Alimentação</span>
+        <h3 class="brand-card__name">Swift</h3>
+        <p>Carnes, congelados e pratos prontos para resolver as refeições da semana e o
+           churrasco do fim de semana.</p>
+        <span class="brand-card__status status--on">Confirmada</span>
+      </article>
+
+      <article class="brand-card reveal tilt" data-delay="90">
+        <div class="brand-card__logo brand-card__logo--text" aria-hidden="true">
+          <span>OMO</span><small>Lavanderia</small>
+        </div>
+        <span class="brand-card__tag">Serviços</span>
+        <h3 class="brand-card__name">OMO Lavanderia</h3>
+        <p>Lave e seque suas roupas com a qualidade OMO enquanto resolve o resto do dia
+           no mall.</p>
+        <span class="brand-card__status status--on">Confirmada</span>
+      </article>
+
+      <article class="brand-card reveal tilt" data-delay="180">
+        <div class="brand-card__logo brand-card__logo--text brand-card__logo--long" aria-hidden="true">
+          <span>Brasileiríssimo</span><small>Temperos</small>
+        </div>
+        <span class="brand-card__tag">Empório</span>
+        <h3 class="brand-card__name">Brasileiríssimo Temperos</h3>
+        <p>Temperos, especiarias e sabores brasileiros para dar um toque especial à sua
+           cozinha.</p>
+        <span class="brand-card__status status--on">Confirmada</span>
+      </article>
+
+      <a href="#lojista" class="brand-card brand-card--empty reveal" data-delay="0">
         <div class="brand-card__top">
           <span class="brand-card__tag">Espaço disponível</span>
           <span class="brand-card__status status--open">Aberto</span>
@@ -339,35 +423,44 @@
       <h2 class="h2 reveal" data-delay="80">O que vem por aí</h2>
     </header>
 
-    <div class="future">
-      <article class="future__card reveal" data-delay="0">
-        <h3>
-          <svg class="future__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 20V9l9-6 9 6v11"/><path d="M9 20v-6h6v6"/></svg>
-          Áreas de entretenimento
-        </h3>
-        <p>Espaços de lazer e convivência social para a família inteira, ao ar livre.</p>
-      </article>
-      <article class="future__card reveal" data-delay="100">
-        <h3>
-          <svg class="future__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 3v8a3 3 0 0 0 6 0V3"/><path d="M9 11v10"/><path d="M18 3c-1.5 2-2 4-2 6s.5 3 2 3 2-1 2-3-.5-4-2-6z"/><path d="M18 12v9"/></svg>
-          Gastronomia premium
-        </h3>
-        <p>Curadoria de restaurantes e cafés de alto padrão, do almoço de semana ao jantar.</p>
-      </article>
-      <article class="future__card reveal" data-delay="200">
-        <h3>
-          <svg class="future__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          Comércios 24 horas
-        </h3>
-        <p>Estabelecimentos abertos 24h, atendendo moradores e quem está de passagem.</p>
-      </article>
-      <article class="future__card reveal" data-delay="300">
-        <h3>
-          <svg class="future__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 20V8l7-4 7 4v12"/><path d="M12 20v-5"/><path d="M4 20h16"/></svg>
-          Serviços do dia a dia
-        </h3>
-        <p>Tudo que resolve a semana no mesmo lugar, sem precisar sair da cidade.</p>
-      </article>
+    <div class="future-grid">
+      <!-- imagem gerada a partir do prédio real: sempre com o selo de projeção -->
+      <figure class="future__visual reveal">
+        <img src="assets/img/local/projecao-entardecer.jpg" width="1023" height="1537" loading="lazy"
+             alt="Projeção artística do Open Mall ao entardecer: lojas iluminadas, mesas com guarda-sóis e pessoas circulando pela praça">
+        <figcaption>Projeção artística</figcaption>
+      </figure>
+
+      <div class="future">
+        <article class="future__card reveal" data-delay="0">
+          <h3>
+            <svg class="future__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 20V9l9-6 9 6v11"/><path d="M9 20v-6h6v6"/></svg>
+            Áreas de entretenimento
+          </h3>
+          <p>Espaços de lazer e convivência social para a família inteira, ao ar livre.</p>
+        </article>
+        <article class="future__card reveal" data-delay="100">
+          <h3>
+            <svg class="future__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 3v8a3 3 0 0 0 6 0V3"/><path d="M9 11v10"/><path d="M18 3c-1.5 2-2 4-2 6s.5 3 2 3 2-1 2-3-.5-4-2-6z"/><path d="M18 12v9"/></svg>
+            Gastronomia premium
+          </h3>
+          <p>Curadoria de restaurantes e cafés de alto padrão, do almoço de semana ao jantar.</p>
+        </article>
+        <article class="future__card reveal" data-delay="200">
+          <h3>
+            <svg class="future__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Comércios 24 horas
+          </h3>
+          <p>Estabelecimentos abertos 24h, atendendo moradores e quem está de passagem.</p>
+        </article>
+        <article class="future__card reveal" data-delay="300">
+          <h3>
+            <svg class="future__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 20V8l7-4 7 4v12"/><path d="M12 20v-5"/><path d="M4 20h16"/></svg>
+            Serviços do dia a dia
+          </h3>
+          <p>Tudo que resolve a semana no mesmo lugar, sem precisar sair da cidade.</p>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -390,7 +483,7 @@
 
     <div class="news" id="newsGrid">
       <article class="news-card reveal" data-cat="obra" data-delay="0">
-        <div class="news-card__media" data-label="Foto da obra"></div>
+        <div class="news-card__media has-img" style="background-image:url('assets/img/local/predio-ceu-azul.jpg');background-position:50% 88%"></div>
         <div class="news-card__body">
           <span class="news-card__meta"><b>Obra</b> · novembro de 2026</span>
           <h3>Estrutura principal do mall é concluída</h3>
@@ -401,10 +494,10 @@
       </article>
 
       <article class="news-card reveal" data-cat="marcas" data-delay="90">
-        <div class="news-card__media" data-label="Sky Fit &amp; Natura"></div>
+        <div class="news-card__media" data-label="Skyfit &amp; Natura"></div>
         <div class="news-card__body">
           <span class="news-card__meta"><b>Marcas</b> · outubro de 2026</span>
-          <h3>Sky Fit e Natura confirmam operação no Open Mall</h3>
+          <h3>Skyfit e Natura confirmam operação no Open Mall</h3>
           <p>As duas primeiras âncoras do mix estão assinadas e já definem o perfil do
              empreendimento: saúde, bem-estar e beleza.</p>
           <span class="news-card__more">Ler mais <i aria-hidden="true">→</i></span>
@@ -412,10 +505,10 @@
       </article>
 
       <article class="news-card reveal" data-cat="marcas" data-delay="180">
-        <div class="news-card__media" data-label="Carregador HP Portal"></div>
+        <div class="news-card__media" data-label="HP Portal Eletroposto"></div>
         <div class="news-card__body">
           <span class="news-card__meta"><b>Marcas</b> · outubro de 2026</span>
-          <h3>Carregador elétrico HP Portal chega ao complexo</h3>
+          <h3>HP Portal Eletroposto chega ao complexo</h3>
           <p>Mobilidade elétrica no coração de Poá: recarregue o veículo enquanto
              aproveita as lojas e a praça de alimentação.</p>
           <span class="news-card__more">Ler mais <i aria-hidden="true">→</i></span>
@@ -582,6 +675,9 @@
       <div class="split__left">
         <p class="eyebrow reveal">Onde estamos</p>
         <h2 class="h2 reveal" data-delay="80">Na entrada<br>de <em>Poá</em></h2>
+        <img class="place-sketch reveal" data-delay="160" src="assets/img/local/ilustracao-fachada.webp"
+             width="1100" height="585" loading="lazy"
+             alt="Ilustração em traço do prédio do Portal de Poá Open Mall, com a assinatura Portal Open Mall">
       </div>
       <div class="split__right">
         <p class="lead reveal" data-delay="140">
