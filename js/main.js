@@ -355,27 +355,39 @@
     };
     var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { medir(); sync(); }, 150); });
     var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(sync, 80); }, { passive: true });
-    $$('.carousel__btn', car).forEach(function (b) {
+    $$('.carousel__btn[data-dir]', car).forEach(function (b) {
       b.addEventListener('click', function () { parar(); ir(atual() + (+b.getAttribute('data-dir'))); });
     });
     track.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); parar(); ir(atual() + (e.key === 'ArrowRight' ? 1 : -1)); }
     });
 
-    var timer = null, pausado = false;
-    function parar() { clearInterval(timer); timer = null; }
+    // Troca automática a cada 6s. Interação (toque, arrasto, setas) só adia
+    // por 10s; passar o mouse ou focar pausa; o botão ❚❚ pausa de vez.
+    // Com prefers-reduced-motion a troca continua, mas sem animação.
+    var adiadoAte = 0, sobre = false, desligado = false;
+    function parar() { adiadoAte = Date.now() + 10000; }
     ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { track.addEventListener(ev, parar, { passive: true }); });
-    car.addEventListener('mouseenter', function () { pausado = true; });
-    car.addEventListener('mouseleave', function () { pausado = false; });
-    car.addEventListener('focusin', function () { pausado = true; });
-    if (!reduced) {
-      timer = setInterval(function () {
-        if (pausado || document.hidden) return;
-        var r = car.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) return;
-        if (fim()) ir(0); else ir(atual() + 1);
-      }, 6000);
-    }
+    car.addEventListener('mouseenter', function () { sobre = true; });
+    car.addEventListener('mouseleave', function () { sobre = false; });
+    car.addEventListener('focusin', function () { sobre = true; });
+    car.addEventListener('focusout', function () { sobre = false; });
+
+    var play = $('.carousel__play', car);
+    if (play) play.addEventListener('click', function (e) {
+      e.stopPropagation();
+      desligado = !desligado;
+      play.setAttribute('aria-pressed', desligado ? 'true' : 'false');
+      play.setAttribute('aria-label', desligado ? 'Retomar a troca automática' : 'Pausar a troca automática');
+      play.textContent = desligado ? '▶' : '❚❚';
+    });
+
+    setInterval(function () {
+      if (desligado || sobre || document.hidden || Date.now() < adiadoAte) return;
+      var r = car.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      if (fim()) ir(0); else ir(atual() + 1);
+    }, 6000);
     sync();
   });
 

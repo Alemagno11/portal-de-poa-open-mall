@@ -28,11 +28,11 @@ novo site portal open mall/
 | `#inicio`      | Hero com o manifesto ("de posto a espaço de experiências") sobre foto do prédio, com o seletor "Open Mall \| Posto" no topo |
 | `#conceito`    | O que é o open mall + 3 pilares + carrossel "O Open Mall hoje" (fotos e destaques) |
 | `#historia`    | Fundadores + linha do tempo 1976 → memórias (álbum) → 2005 → 2009 → 2023 → 2025/26 |
-| `#marcas`      | Skyfit Academia, Natura, HP Portal Eletroposto, Swift, OMO Lavanderia, Brasileiríssimo Temperos + faixa "sua marca aqui" |
+| `#marcas`      | Capa com o prédio e os 7 logos + cards de Skyfit Academia, Natura, HP Portal Eletroposto, Swift, OMO Lavanderia, Brasileiríssimo Temperos e Portal Live Studio (com link do Instagram) + "sua marca aqui" |
 | `#futuro`      | Projeção artística + vislumbre do futuro (entretenimento, gastronomia, 24h, serviços) |
 | `#novidades`   | Cards com filtro por categoria (obra / marcas / comunidade)      |
 | `#eventos`     | Agenda de eventos                                                |
-| `#posto`       | Posto Portal de Poá: posicionamento (desde 1976, 24h, Rodoanel) + quadro de avisos e promoções |
+| `#posto`       | Capa (foto de arquivo do posto) + posicionamento (desde 1976, 24h, Rodoanel) + quadro de avisos e promoções |
 | `#lojista`     | "Quero ser lojista": benefícios + formulário comercial           |
 | `#localizacao` | Endereço + mapa                                                  |
 
@@ -44,7 +44,8 @@ história que está em `referencias/`.
 - Preloader com a assinatura da marca
 - Foto real do prédio no fundo do hero, em duotone vinho (cinza + transparência)
 - Carrossel "O Open Mall hoje": arrasta no dedo, setas e bolinhas, avança
-  sozinho a cada 6s e para quando a pessoa interage. Para acrescentar um slide,
+  sozinho a cada 6s (inclusive com animações desligadas no aparelho, só que
+  sem animação), espera 10s depois de um toque e tem botão de pausa. Para acrescentar um slide,
   copie um `<li class="slide">` no `index.html` (`slide--foto` para foto,
   `slide--card` para destaque em texto); as bolinhas se ajustam sozinhas
 - Entrada do título do hero linha a linha (máscara + slide)
@@ -181,7 +182,8 @@ avisos reais, apague também a linha "Avisos de exemplo, para mostrar o formato"
 8. **Posto** — a seção usa só o que já estava confirmado (desde 1976, aberto
    24 horas, acesso pelo Rodoanel). Faltam: os serviços do posto (loja de
    conveniência, lavagem, troca de óleo…), a bandeira, WhatsApp e Instagram do
-   posto, uma foto atual e os primeiros avisos reais (veja "Avisos do posto:
+   posto, uma foto atual (a capa usa uma foto de arquivo da família, granulada) e
+   os primeiros avisos reais (veja "Avisos do posto:
    como atualizar").
 
 9. **Mascotes** — ficaram fora do site por ora (decisão de deixar para 2027,
