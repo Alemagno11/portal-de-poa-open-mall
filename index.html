@@ -169,7 +169,8 @@
     </div>
 
     <!-- CARROSSEL "O Open Mall hoje": fotos e destaques. Para acrescentar, copie um
-         <li class="slide"> (foto: slide--foto; destaque em texto: slide--card).
+         <li class="slide"> (foto: slide--foto; destaque em texto: slide--card;
+         texto com foto em cima: slide--card slide--capa + div.slide__media).
          As bolinhas são criadas sozinhas pelo JS. -->
     <div class="carousel reveal" aria-roledescription="carrossel" aria-label="O Open Mall hoje">
       <div class="carousel__bar">
@@ -186,11 +187,22 @@
                alt="O estacionamento em piso intertravado e os prédios brancos do complexo, com palmeira e postes">
           <div class="slide__text"><span>O espaço</span><h3>Estacionamento na porta das lojas</h3></div>
         </li>
-        <li class="slide slide--card">
+        <li class="slide slide--card slide--capa">
+          <div class="slide__media">
+            <img src="assets/img/local/projecao-entardecer.jpg" alt="" width="1023" height="1537" loading="lazy">
+            <ul class="slide__logos">
+              <li class="slide__logo slide__logo--skyfit"><img src="assets/img/marcas/skyfit-academia.webp" alt="Skyfit Academia" width="405" height="140" loading="lazy"></li>
+              <li class="slide__logo"><img src="assets/img/marcas/natura.webp" alt="Natura" width="357" height="276" loading="lazy"></li>
+              <li class="slide__logo"><img src="assets/img/marcas/hp-portal-eletroposto.webp" alt="HP Portal Eletroposto" width="520" height="465" loading="lazy"></li>
+              <li class="slide__logo"><img src="assets/img/marcas/swift.webp" alt="Swift" width="379" height="231" loading="lazy"></li>
+              <li class="slide__logo"><img src="assets/img/marcas/omo-lavanderia.webp" alt="OMO Lavanderia" width="256" height="140" loading="lazy"></li>
+              <li class="slide__logo"><img src="assets/img/marcas/brasileirissimo-temperos.webp" alt="Brasileiríssimo Temperos" width="297" height="72" loading="lazy"></li>
+              <li class="slide__logo slide__logo--live"><img src="assets/img/marcas/portal-live-studio.webp" alt="Portal Live Studio" width="640" height="175" loading="lazy"></li>
+            </ul>
+          </div>
           <div class="slide__text">
             <span>Marcas</span>
             <h3>7 marcas já confirmadas</h3>
-            <p>Skyfit Academia, Natura, HP Portal Eletroposto, Swift, OMO Lavanderia, Brasileiríssimo Temperos e Portal Live Studio.</p>
             <a href="#marcas">Conheça as lojas →</a>
           </div>
         </li>
@@ -199,11 +211,14 @@
                alt="Os prédios do Open Mall, com faixas de vidro, sob céu azul">
           <div class="slide__text"><span>O prédio</span><h3>Fachada na entrada de Poá</h3></div>
         </li>
-        <li class="slide slide--card slide--gold">
+        <li class="slide slide--card slide--gold slide--capa">
+          <div class="slide__media">
+            <img src="assets/img/local/posto-arquivo.jpg" alt="O Posto Portal de Poá, em foto de arquivo da família" width="1200" height="570" loading="lazy">
+          </div>
           <div class="slide__text">
             <span>Posto Portal de Poá</span>
             <h3>Avisos e promoções do posto</h3>
-            <p>O posto que começou tudo continua aqui, aberto 24 horas.</p>
+            <p>O posto que começou tudo, aberto 24 horas.</p>
             <a href="#posto">Ver avisos →</a>
           </div>
         </li>
