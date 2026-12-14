@@ -274,8 +274,8 @@
   /* ---------------------------------------------------------------
      12. Carrossel "O Open Mall hoje"
          Rolagem nativa (scroll-snap). Setas e bolinhas movem um slide;
-         avança sozinho a cada 6s até a pessoa interagir, e nunca com
-         prefers-reduced-motion ou com a aba escondida.
+         gira sozinho sem parar (a cada 5s), volta ao começo no fim e só
+         pausa pelo botão ❚❚, com a aba escondida ou fora da tela.
      --------------------------------------------------------------- */
   $$('.carousel').forEach(function (car) {
     var track  = $('.carousel__track', car);
@@ -332,16 +332,14 @@
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); parar(); ir(atual() + (e.key === 'ArrowRight' ? 1 : -1)); }
     });
 
-    // Troca automática a cada 6s. Interação (toque, arrasto, setas) só adia
-    // por 10s; passar o mouse ou focar pausa; o botão ❚❚ pausa de vez.
-    // Com prefers-reduced-motion a troca continua, mas sem animação.
-    var adiadoAte = 0, sobre = false, desligado = false;
-    function parar() { adiadoAte = Date.now() + 10000; }
+    // Troca automática a cada 5s, sem parar. Mouse em cima ou foco não pausam
+    // (antes, um clique na seta deixava o foco no botão e a troca parava de vez).
+    // Interação (toque, arrasto, setas) só reinicia a contagem; o botão ❚❚ pausa
+    // de vez. Com prefers-reduced-motion a troca continua, mas sem animação.
+    var INTERVALO = 5000;
+    var proxima = Date.now() + INTERVALO, desligado = false;
+    function parar() { proxima = Date.now() + INTERVALO + 3000; }
     ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { track.addEventListener(ev, parar, { passive: true }); });
-    car.addEventListener('mouseenter', function () { sobre = true; });
-    car.addEventListener('mouseleave', function () { sobre = false; });
-    car.addEventListener('focusin', function () { sobre = true; });
-    car.addEventListener('focusout', function () { sobre = false; });
 
     var play = $('.carousel__play', car);
     if (play) play.addEventListener('click', function (e) {
@@ -353,11 +351,12 @@
     });
 
     setInterval(function () {
-      if (desligado || sobre || document.hidden || Date.now() < adiadoAte) return;
+      if (desligado || document.hidden || Date.now() < proxima) return;
       var r = car.getBoundingClientRect();
       if (r.bottom < 0 || r.top > window.innerHeight) return;
+      proxima = Date.now() + INTERVALO;
       if (fim()) ir(0); else ir(atual() + 1);
-    }, 6000);
+    }, 250);
     sync();
   });
 
