@@ -195,36 +195,6 @@
   }
 
   /* ---------------------------------------------------------------
-     7. Filtro das novidades
-     --------------------------------------------------------------- */
-  var filters = $$('.filter');
-  var cards   = $$('.news-card');
-
-  filters.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var cat = btn.getAttribute('data-filter');
-
-      filters.forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-
-      cards.forEach(function (card, i) {
-        var show = cat === 'todos' || card.getAttribute('data-cat') === cat;
-        card.classList.toggle('is-hidden', !show);
-        if (show && !reduced) {
-          card.classList.remove('is-in');
-          card.style.setProperty('--d', (i * 60) + 'ms');
-          // força reflow para reiniciar a transição
-          void card.offsetWidth;
-          card.classList.add('is-in');
-        }
-      });
-    });
-  });
-
-  /* ---------------------------------------------------------------
      8. Tilt nos cards (só em ponteiro fino)
      --------------------------------------------------------------- */
   if (!reduced && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
@@ -392,30 +362,40 @@
   });
 
   /* ---------------------------------------------------------------
-     11. Avisos do posto
-         data-ate: o aviso some no dia seguinte e ganha o "Válido até".
+     11. Datas: avisos do posto e agenda
+         data-ate: some no dia seguinte (avisos ganham o "Válido até").
          data-de: só aparece a partir desse dia. Datas em AAAA-MM-DD,
-         comparadas com a data local (não UTC). Sem aviso ativo, mostra
+         comparadas com a data local (não UTC). Sem nada ativo, mostra
          a mensagem de vazio; com aviso, acende o ponto do seletor.
      --------------------------------------------------------------- */
+  var agora = new Date();
+  var dois  = function (n) { return (n < 10 ? '0' : '') + n; };
+  var hoje  = agora.getFullYear() + '-' + dois(agora.getMonth() + 1) + '-' + dois(agora.getDate());
+  var dataOk = function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d || ''); };
+  var noAr = function (el) {
+    var de = el.getAttribute('data-de'), ate = el.getAttribute('data-ate');
+    if ((de && !dataOk(de)) || (ate && !dataOk(ate))) {
+      console.warn('Data fora do formato AAAA-MM-DD:', el);
+    }
+    var vivo = !(dataOk(de) && de > hoje) && !(dataOk(ate) && ate < hoje);
+    el.hidden = !vivo;
+    return vivo;
+  };
+
+  var eventos = $$('.event');
+  if (eventos.length) {
+    var vivos = eventos.filter(noAr).length;
+    var semEvento = $('.events__vazio');
+    if (semEvento) semEvento.hidden = vivos > 0;
+  }
+
   var avisos = $$('.aviso');
   if (avisos.length) {
-    var agora = new Date();
-    var dois  = function (n) { return (n < 10 ? '0' : '') + n; };
-    var hoje  = agora.getFullYear() + '-' + dois(agora.getMonth() + 1) + '-' + dois(agora.getDate());
-    var dataOk = function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d || ''); };
     var ativos = 0;
-
     avisos.forEach(function (li) {
-      var de  = li.getAttribute('data-de');
-      var ate = li.getAttribute('data-ate');
-      if ((de && !dataOk(de)) || (ate && !dataOk(ate))) {
-        console.warn('Aviso do posto com data fora do formato AAAA-MM-DD:', li);
-      }
-      var vivo = !(dataOk(de) && de > hoje) && !(dataOk(ate) && ate < hoje);
-      li.hidden = !vivo;
-      if (!vivo) return;
+      if (!noAr(li)) return;
       ativos++;
+      var ate = li.getAttribute('data-ate');
       if (dataOk(ate) && !$('.aviso__validade', li)) {
         var p = ate.split('-');
         var val = document.createElement('span');
@@ -432,7 +412,7 @@
     var ponto = $('.hero__switch-dot');
     if (ponto && ativos) {
       ponto.hidden = false;
-      ponto.parentNode.setAttribute('aria-label', 'Posto: há avisos e promoções');
+      ponto.parentNode.setAttribute('aria-label', 'Posto: há avisos');
     }
   }
 

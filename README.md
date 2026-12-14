@@ -1,4 +1,4 @@
-# Portal de Poá Open Mall — novo site
+# Portal Open Mall — novo site
 
 Site institucional estático (HTML + CSS + JS puro, sem build e sem dependências).
 Basta abrir o `index.html` no navegador ou subir a pasta inteira em qualquer
@@ -17,7 +17,6 @@ novo site portal open mall/
 │   ├── historia/           fundadores, álbum da família e fotos da linha do tempo
 │   ├── local/              fotos do prédio, projeção artística e ilustração da fachada
 │   ├── marcas/             logos dos lojistas (WebP com fundo transparente)
-│   └── novidades/          ← coloque aqui as fotos dos cards de novidades
 └── referencias/            os 4 slides do carrossel que originaram o texto
 ```
 
@@ -30,9 +29,8 @@ novo site portal open mall/
 | `#historia`    | Fundadores + linha do tempo 1976 → memórias (álbum) → 2005 → 2009 → 2023 → 2025/26 |
 | `#marcas`      | Capa com o prédio e os 7 logos + cards de Skyfit Academia, Natura, HP Portal Eletroposto, Swift, OMO Lavanderia, Brasileiríssimo Temperos e Portal Live Studio (com link do Instagram) + "sua marca aqui" |
 | `#futuro`      | Projeção artística + vislumbre do futuro (entretenimento, gastronomia, 24h, serviços) |
-| `#novidades`   | Cards com filtro por categoria (obra / marcas / comunidade)      |
-| `#eventos`     | Agenda de eventos                                                |
-| `#posto`       | Capa (foto de arquivo do posto) + posicionamento (desde 1976, 24h, Rodoanel) + quadro de avisos e promoções |
+| `#eventos`     | Agenda (hoje: inaugurações); cada card some sozinho depois da data |
+| `#posto`       | Capa (foto do posto em 2023) + posicionamento (desde 1976, 24h, Rodoanel) + quadro de avisos |
 | `#lojista`     | "Quero ser lojista": benefícios + formulário comercial           |
 | `#localizacao` | Endereço + mapa                                                  |
 
@@ -57,7 +55,6 @@ história que está em `referencias/`.
 - Linha do tempo com traço que preenche conforme o scroll e pontos que acendem
 - Ticker infinito de marcas (pausa no hover)
 - Tilt 3D nos cards e botões magnéticos (só em mouse, nunca no toque)
-- Filtro de novidades com re-animação dos cards
 - Labels flutuantes e máscara de telefone no formulário
 - Menu mobile em painel lateral (abaixo de 880px)
 - Seletor "Open Mall | Posto" no topo: quem só rola segue no Open Mall; "Posto"
@@ -81,7 +78,7 @@ Tudo respeita `prefers-reduced-motion` e o site continua legível com o JS desli
 
 ## Avisos do posto: como atualizar
 
-O quadro "Avisos e promoções" fica na seção `#posto` do `index.html`. Para
+O quadro "Avisos" fica na seção `#posto` do `index.html`. Para
 divulgar, use o link direto: `seusite.com.br/#posto`.
 
 1. Procure o comentário `AVISOS DO POSTO` no `index.html`.
@@ -90,7 +87,7 @@ divulgar, use o link direto: `seusite.com.br/#posto`.
 
    ```html
    <li class="aviso" data-de="2027-03-01" data-ate="2027-03-07">
-     <span class="aviso__tag aviso__tag--promo">Promoção</span>
+     <span class="aviso__tag aviso__tag--promo">Novidade</span>
      <h4 class="aviso__title">Título curto</h4>
      <p>Uma ou duas frases: o quê, para quem e a condição.</p>
    </li>
@@ -99,14 +96,22 @@ divulgar, use o link direto: `seusite.com.br/#posto`.
 3. `data-ate` é o último dia do aviso, sempre no formato **AAAA-MM-DD**. No dia
    seguinte o aviso some sozinho, e o "Válido até" aparece automaticamente.
 4. `data-de` é opcional: o aviso só aparece a partir desse dia. Serve para
-   deixar a promoção da semana que vem agendada.
+   deixar o aviso da semana que vem agendado. Sem `data-ate`, o aviso fica
+   no ar até ser apagado.
 5. Etiqueta dourada: `aviso__tag aviso__tag--promo`. Etiqueta de contorno
    (avisos gerais, como horário ou obra na pista): só `aviso__tag`.
 6. Se nenhum aviso estiver valendo, o quadro mostra "Nenhum aviso no momento"
    e o ponto dourado do seletor apaga. Nada fica quebrado.
 
-Os 3 avisos atuais são **exemplos** e vencem em 31/01/2027. Quando entrarem os
-avisos reais, apague também a linha "Avisos de exemplo, para mostrar o formato".
+Avisos atuais (reais, sem data de fim): carregamento no HP Portal Eletroposto
+e calibragem sem custo. A cliente pediu para não usar a palavra "promoção" até
+haver promoção de verdade.
+
+## Agenda: como atualizar
+
+Cada data é um `<article class="event" data-ate="AAAA-MM-DD">` na seção
+`#eventos`. No dia seguinte ao `data-ate` o card some; sem nenhum card valendo,
+aparece "Em breve, novas datas por aqui".
 
 ## O que falta preencher (conteúdo real)
 
@@ -123,35 +128,17 @@ avisos reais, apague também a linha "Avisos de exemplo, para mostrar o formato"
    Para trocar, basta substituir o arquivo pelo de mesmo nome e atualizar
    `width`/`height` no `index.html`.
 
-2. **Fotos das novidades** — o card da obra já usa foto real do prédio
-   (`assets/img/local/predio-ceu-azul.jpg`); os outros 3 ainda usam
-   placeholders da marca (fundo vinho com legenda). Para usar foto real,
-   acrescente a classe `has-img` e o `background-image` **no próprio HTML**:
+2. **Agenda** — só as inaugurações confirmadas (Natura 18/12, Swift 20/12).
+   A seção de novidades saiu a pedido da cliente; volta quando houver conteúdo.
 
-   ```html
-   <!-- antes -->
-   <div class="news-card__media" data-label="Foto da obra"></div>
-   <!-- depois -->
-   <div class="news-card__media has-img" style="background-image:url('assets/img/novidades/obra.jpg')"></div>
-   ```
-
-   > A URL precisa ficar no HTML, não no CSS: dentro do `style.css` ela seria
-   > resolvida a partir da pasta `css/` e quebraria.
-
-   Para ajustar o enquadramento, acrescente `background-position` no mesmo
-   `style` (o card da obra usa `50% 88%` para mostrar a fachada).
-
-3. **Novidades e eventos** — as 4 novidades e os 4 eventos são exemplos com a
-   estrutura final. Textos, datas e imagens precisam ser confirmados.
-
-4. **Formulário** — hoje valida e mostra mensagem de sucesso no front, mas não
+3. **Formulário** — hoje valida e mostra mensagem de sucesso no front, mas não
    envia para lugar nenhum. Em `js/main.js`, seção 9, há o ponto marcado com
    `TODO` para plugar o endpoint (Formspree, n8n, API própria ou WhatsApp).
 
-5. **Contato** — faltam telefone, e-mail e links reais de Instagram/Facebook
+4. **Contato** — faltam telefone, e-mail e links reais de Instagram/Facebook
    (os `href="#"` do rodapé).
 
-6. **Logos das marcas** — as 6 lojas já usam o logo oficial (WebP com fundo
+5. **Logos das marcas** — as 6 lojas já usam o logo oficial (WebP com fundo
    transparente em `assets/img/marcas/`). A Skyfit tem letra branca, então
    o quadro dela usa o azul da marca (`.brand-card__logo--skyfit`). Os
    arquivos de Brasileiríssimo (297px) e OMO (256px) vieram pequenos: seguram
@@ -173,20 +160,20 @@ avisos reais, apague também a linha "Avisos de exemplo, para mostrar o formato"
    O `alt` fica vazio porque o nome da loja já está no título do card, logo
    abaixo. `width`/`height` devem ser os do arquivo.
 
-7. **Logo do Portal** — `logo-portal-branco.png` já é a marca oficial (a mesma
+6. **Logo do Portal** — `logo-portal-branco.png` já é a marca oficial (a mesma
    do arquivo `LOGO OFICIAL PORTAL OPEN MALL.png` do Drive), em branco com
    fundo transparente; `logo-portal.png` é a versão escura usada no favicon.
    Se quiserem, falta só uma versão em SVG para ficar nítida em qualquer
    tamanho.
 
-8. **Posto** — a seção usa só o que já estava confirmado (desde 1976, aberto
+7. **Posto** — a seção usa só o que já estava confirmado (desde 1976, aberto
    24 horas, acesso pelo Rodoanel). Faltam: os serviços do posto (loja de
    conveniência, lavagem, troca de óleo…), a bandeira, WhatsApp e Instagram do
-   posto, uma foto atual (a capa usa uma foto de arquivo da família, granulada) e
-   os primeiros avisos reais (veja "Avisos do posto:
-   como atualizar").
+   posto e uma foto atual (a capa e o slide do carrossel usam a foto de 2023).
+   Fotos antigas da família ficam **sem retoque de IA** e sem marca de terceiros
+   (pedido da cliente).
 
-9. **Mascotes** — ficaram fora do site por ora (decisão de deixar para 2027,
+8. **Mascotes** — ficaram fora do site por ora (decisão de deixar para 2027,
    com a capivara). A arte já tratada (fundo recortado e logo da camiseta
    recolorido para o dourado) está no histórico do git, no commit `65d36a1`:
    `git show 65d36a1:assets/img/mascotes.webp > mascotes.webp`.
